@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07171b">
+  <meta name="description" content="An eight-handed offline cash-game poker trainer using exact Cash V4B preflop study ranges, seven computer opponents, and instant feedback.">
+  <title>Riverlab · Cash V4B Poker Practice</title>
+  <style>
+:root{--bg:#07161a;--surface:#0d2227;--surface2:#10292e;--line:#244044;--ink:#eaf2eb;--muted:#93aaa8;--green:#b7e9bc;--teal:#96d8c1;--gold:#eccb7b;--red:#ffa69e;--card:#fbfbf7;--font:'DM Sans',system-ui,-apple-system,sans-serif;--display:'Outfit','DM Sans',sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{background:radial-gradient(circle at 54% 0%,#133236 0%,var(--bg) 48%);color:var(--ink);font-family:var(--font);margin:0;min-height:100vh;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed}a{color:var(--green)}
+.site-header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 35px;border-bottom:1px solid #2a4546;background:#091b1fe8;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:10px;min-width:200px}.brand-mark{border:2px solid #bde8b9;color:#bde8b9;border-radius:12px;font-size:26px;height:43px;width:43px;display:grid;place-items:center}.brand strong{font:800 29px/.9 var(--display);letter-spacing:-1.4px;display:block}.brand-dot{color:var(--gold)}.brand small{font-size:9px;letter-spacing:2px;font-weight:800;color:#98b4ad;display:block;margin-top:6px}.header-center{color:#c5dbd0;font-size:11px;font-weight:800;letter-spacing:1.5px;display:flex;align-items:center;gap:14px}.live-dot{display:inline-block;border-radius:50%;width:7px;height:7px;background:#b4f7a4;box-shadow:0 0 10px #8de4ab}.header-sep{opacity:.4}.header-actions{display:flex;gap:25px;align-items:center}.text-button{background:none;border:0;color:#b8cfc5;font-weight:700;font-size:12px;padding:8px}.text-button span{color:#dcbf75;margin-left:4px}.top-new{border:1px solid #6f9c8f;background:#23483e;padding:10px 16px;border-radius:8px;color:#edffea;font-weight:700}.top-new:hover{background:#315c4c}
+.main-layout{display:grid;grid-template-columns:270px minmax(510px,1fr) 310px;gap:24px;max-width:1740px;padding:30px 27px 54px;margin:auto;align-items:start}.left-panel,.right-panel{min-width:0}.eyebrow,.section-caption{font-size:10px;letter-spacing:2px;font-weight:800;color:#94c4af}.sidebar-title h1{font:700 31px/1.09 var(--display);letter-spacing:-1.2px;margin:12px 0}.sidebar-title h1 em{font-style:normal;color:var(--green)}.sidebar-title p,.right-heading p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 23px}.panel-card{background:linear-gradient(180deg,#102b2d,#0e2428);border:1px solid #2a4a46;border-radius:13px;padding:19px;margin-bottom:18px}.section-caption{color:#badcc8;letter-spacing:1.5px;margin-bottom:17px}.section-caption span{color:var(--gold);margin-right:9px}.settings-card>label{display:block;color:#9cbaad;font-size:11px;margin:17px 0 8px;font-weight:700}.settings-card select{background:#112e32;color:#f0f5ef;border:1px solid #426058;border-radius:8px;width:100%;height:39px;padding:0 9px;font-size:12px}.setting-note{border-top:1px solid #294747;padding-top:18px;margin-top:22px;line-height:2.25;color:#92afa4;font-size:11px}.setting-pip{display:inline-block;width:5px;height:5px;background:#bfdeba;border-radius:50%;margin-right:8px;vertical-align:middle}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px 12px}.stat-grid div{min-width:0}.stat-grid label{color:#8fa9a1;font-size:10px;display:block;margin-bottom:4px}.stat-grid strong{font:650 25px var(--display);white-space:nowrap}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.bar-label{display:flex;justify-content:space-between;gap:8px;color:#adc9b9;font-size:10px;margin:23px 0 8px}.accuracy-track,.thin-bar{background:#284042;border-radius:20px;height:7px;overflow:hidden}.accuracy-track i,.thin-bar i{display:block;background:linear-gradient(90deg,#75c89a,#b6f0bc);height:100%;border-radius:20px;width:0;transition:width .2s}.stat-subheading{font-size:10px;font-weight:800;color:#a8c4b4;letter-spacing:1.4px;margin:26px 0 12px}.pos-row{display:flex;align-items:center;gap:10px;font-size:11px;margin:10px 0}.pos-row>span{width:41px}.pos-row strong{color:#cde1d5;margin-left:auto;font-size:10px}.thin-bar{height:5px;flex:1}.left-bottom{padding:12px 4px}.left-bottom p{color:#718e89;font-size:11px;line-height:1.7}.text-button.subtle{padding-left:0;color:#a8c4b2}
+.table-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:21px;gap:15px}.table-head h2{font:600 23px var(--display);margin:5px 0 0;letter-spacing:-.5px}.table-tags{display:flex;gap:7px;flex-wrap:wrap;justify-content:end}.table-tags span{border:1px solid #33524c;border-radius:5px;padding:6px 8px;font-weight:800;font-size:9px;letter-spacing:1.2px;color:#a4c4ae}.felt-frame{height:485px;position:relative;background:radial-gradient(ellipse at 50% 44%,#244d44 0%,#17372f 35%,#0b2325 75%);border:1px solid #3c5d54;border-radius:25px;overflow:hidden;isolation:isolate}.table-glow{position:absolute;inset:-120px;background:radial-gradient(ellipse,#41816a55 0%,transparent 57%);pointer-events:none}.felt-table{position:absolute;left:12%;right:12%;top:19%;bottom:17%;background:radial-gradient(ellipse at 50% 42%,#196950 0%,#12533f 65%,#154338 100%);border:16px solid #152d2b;border-radius:48%;box-shadow:0 0 0 4px #5d7663,0 0 0 6px #172f2d,0 19px 70px #020e10a6,inset 0 0 50px #08271d}.felt-inset{inset:11px;border:1.5px solid #85b4a44a;border-radius:47%;position:absolute}.felt-wordmark{position:absolute;bottom:16%;left:0;right:0;text-align:center;font:800 20px var(--display);letter-spacing:7px;color:#87c0a139;pointer-events:none}.felt-wordmark span{font-size:17px}.board-center{position:absolute;top:28%;left:0;right:0;text-align:center;z-index:1}.pot-label{color:#b8e1c1;font-size:9px;letter-spacing:2px;font-weight:800}.pot-value{font:700 29px var(--display);color:#f3e7c6;margin:0 0 8px}.board-cards{height:69px;display:flex;gap:6px;justify-content:center;align-items:center}.street-label{color:#c3e3cc;font-size:10px;margin-top:10px;letter-spacing:1px;font-weight:700}.seats-layer{position:absolute;inset:0;pointer-events:none;z-index:2}.seat{position:absolute;width:119px;min-height:77px;background:#0b2329e8;border:1px solid #3a6760;border-radius:11px;padding:7px 9px 6px;transform:translate(-50%,-50%);box-shadow:0 6px 13px #071014a1;pointer-events:auto;transition:opacity .15s,border-color .15s}.seat.is-acting{border:2px solid #f0d28c;box-shadow:0 0 0 4px #d8be6d26,0 6px 18px #0710149e}.seat.is-folded{opacity:.44}.seat-0{left:50%;top:84%;width:135px}.seat-1{left:18%;top:79%}.seat-2{left:9%;top:50%}.seat-3{left:19%;top:16%}.seat-4{left:44%;top:12%}.seat-5{left:72%;top:16%}.seat-6{left:91%;top:50%}.seat-7{left:81%;top:79%}.seat-top{display:flex;align-items:center;gap:7px}.avatar{flex:none;border-radius:50%;height:22px;width:22px;background:var(--avatar);font-weight:800;font-size:12px;display:grid;place-items:center;color:#1a352c}.seat-name{font-size:11px;color:#f4f3e6;font-weight:800;display:block;white-space:nowrap}.seat-meta{font-size:9px;color:#9fbcb0;display:block}.dealer{background:#e4ca84;color:#233c36;border-radius:50%;padding:1px 4px;margin-left:2px}.mini-cards{display:flex;justify-content:center;gap:3px;height:28px;margin-top:5px}.mini-cards .playing-card{height:27px;width:20px;border-radius:3px;font-size:13px}.mini-cards .playing-card .pip{font-size:12px}.mini-cards .playing-card .corner{font-size:10px}.seat-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #37524b;margin-top:4px;padding-top:4px}.seat-bottom strong{color:#d9efdd;font-size:10px}.seat-bottom small{font-size:8px;max-width:63px;color:#99b9ae;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.folded-card{color:#89aaa0;font-size:10px;padding:5px 0}.bet-chip{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);background:#e6cb7b;color:#283c30;white-space:nowrap;font-weight:800;font-size:9px;border-radius:20px;padding:2px 7px;box-shadow:0 3px 8px #0008}.playing-card{display:inline-flex;background:linear-gradient(135deg,#fff,#e9edea);height:61px;width:43px;border-radius:6px;border:1px solid #d5dcd5;color:#162b26;position:relative;align-items:center;justify-content:center;box-shadow:0 2px 4px #0005}.playing-card.red-card{color:#ce3d47}.playing-card .corner{position:absolute;top:2px;left:5px;font:800 15px var(--display)}.playing-card .pip{font-size:25px}.playing-card.empty-card{background:#14513f;border:1px dashed #8bb29e7a;color:#82b99f4a;font-size:17px}.playing-card.card-back{background:repeating-linear-gradient(45deg,#2b6671 0px,#2b6671 3px,#164c55 3px,#164c55 8px);border:2px solid #a0c7bf;color:#d6ece6;font-size:16px}.stage-banner{background:#193e34;color:#cfedce;text-align:center;padding:12px;border:1px solid #477062;border-top:0;border-radius:0 0 12px 12px;font-size:12px;font-weight:700;letter-spacing:.3px}.stage-banner.ended{background:#39432e;color:#f9e7b5}
+.decision-panel{border:1px solid #355650;border-radius:14px;background:linear-gradient(120deg,#112b2e,#102627);padding:22px;margin-top:18px}.decision-head{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:16px}.hero-identity{display:flex;align-items:center;gap:13px;margin-top:8px}.hero-identity strong{font:700 16px var(--display)}.hero-cards{display:flex;gap:7px}.hero-cards .playing-card{height:64px;width:45px}.decision-head-right{text-align:right}.decision-head-right small{display:block;color:#8ca6a1;font-size:10px;margin-top:14px}.offline-pill{color:#adccba;background:#1c4837;border:1px solid #3f7158;font-size:9px;letter-spacing:1.2px;font-weight:800;border-radius:20px;padding:7px 10px;display:inline-flex;align-items:center;gap:6px}.offline-pill i{display:inline-block;width:6px;height:6px;background:#c7f6ae;border-radius:50%}.decision-context{display:flex;gap:20px;font-size:11px;color:#9dbcb1;border-top:1px solid #315047;padding-top:15px;justify-content:space-between;margin-bottom:14px}.decision-context strong{color:#e4f5e8;font-size:12px;margin-left:6px}.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:8px;padding:12px 14px;font-weight:800;font-size:12px;letter-spacing:.3px;transition:background .12s,transform .12s}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn-fold{background:#4b2b33;color:#ffd0c7;border:1px solid #8f4851}.btn-fold:hover{background:#67343d}.btn-neutral{background:#2a4d4c;color:#eff5eb;border:1px solid #568076}.btn-neutral:hover{background:#37645b}.btn-primary{color:#0b241c;background:#c7ecb3}.btn-primary:hover{background:#a5e49e}.btn-outline{color:#e7e4bc;background:#1c3935;border:1px solid #768a68}.btn-outline:hover{background:#31524c}.btn-sm{padding:9px 10px;font-size:11px}.btn.wide{width:100%;display:flex;justify-content:space-between;align-items:center}.raise-wrap{margin-top:12px}.raise-wrap label{font-size:10px;color:#b0d0bb;font-weight:800;display:block;margin-bottom:7px}.raise-row{display:grid;grid-template-columns:minmax(70px,1fr) 1fr .8fr;gap:8px}.raise-row input{min-width:0;padding:0 10px;height:40px;background:#081b20;color:#e5f3df;border:1px solid #4f7269;border-radius:8px}.raise-helper{font-size:10px;color:#7d9e90;margin-top:8px}.result-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 21px;font-size:13px;color:#c5ddce}.result-strip strong{white-space:nowrap;font-size:18px}.waiting-text{color:#96b4a5;font-size:12px}.action-log-card{background:#0e2629;border:1px solid #31504a;border-radius:13px;padding:17px 20px;margin-top:17px}.action-log{display:grid;gap:8px;max-height:190px;overflow:auto}.log-item{font-size:11px;color:#9eb3ac;border-left:2px solid #3e5e53;padding-left:9px}.log-item.latest{color:#dcebdc;border-color:#a8d5ac}
+.right-panel{background:linear-gradient(180deg,#0d2225,#0b1e22);border:1px solid #2c4846;border-radius:15px;padding:21px;min-height:690px}.right-heading h2{font:700 29px var(--display);letter-spacing:-.8px;margin:10px 0 5px}.right-heading p{margin-bottom:19px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;background:#092125;border:1px solid #284941;border-radius:10px;margin-bottom:23px}.tab{border:0;background:transparent;color:#89a8a1;border-radius:7px;padding:10px;font-size:11px;font-weight:800}.tab.selected{background:#275447;color:#f3fbe9;box-shadow:0 2px 8px #0005}.tab-pane{min-height:210px}.tab-pane[hidden]{display:none}.muted{color:#91aaa2;font-size:12px;line-height:1.8}.muted.small{font-size:11px}.notice{padding:19px 15px;border:1px solid #365b50;border-radius:11px;background:#15312f}.notice h3{font:650 22px var(--display);line-height:1.2;letter-spacing:-.4px;margin:12px 0}.notice p{font-size:12px;line-height:1.8;color:#b4cec2}.notice .btn{margin-top:12px}.subtle-alert{border-left:2px solid #d2bb76;padding:9px;background:#443c2654;color:#e2d3a2;font-size:11px;margin-top:12px}.coverage-line{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:800;color:#d1e8d6;margin-bottom:14px}.dot-green,.dot-grey{height:7px;width:7px;background:#91d9a4;border-radius:50%}.dot-grey{background:#c4b38e}.rec-context{font-size:12px;color:#a9c4b8;margin-bottom:15px}.range-options{display:grid;gap:15px}.range-option{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px;font-weight:800}.range-option>span{color:#ecf3eb}.range-option strong{color:#bde7b6}.range-bar{height:5px;background:#29473c;border-radius:10px;grid-column:1/-1;overflow:hidden}.range-bar span{background:linear-gradient(90deg,#9fd8a7,#f0d896);height:100%;display:block}.feedback{border-radius:11px;padding:15px;margin-bottom:20px;border:1px solid #4f7561;background:#1b4033}.feedback.correct{background:#183e31;border-color:#568d65}.feedback.incorrect{background:#43302a;border-color:#8d6250}.feedback.uncovered{background:#313831;border-color:#555f4d}.feed-title{font:750 17px var(--display);margin-bottom:6px}.feedback.correct .feed-title{color:#c6f2b3}.feedback.incorrect .feed-title{color:#ffd3a2}.feedback p{font-size:11px;line-height:1.8;color:#d3e1d5;margin:0}.recommended{font-size:11px;color:#f4e3b5;line-height:1.7;border-top:1px solid #ffffff1f;padding-top:9px;margin-top:11px}.instruction-card{display:flex;gap:12px;background:#15322f;border:1px solid #416656;border-radius:10px;padding:15px;margin-top:30px}.spark{font-size:22px;color:var(--gold)}.instruction-card strong{font-size:12px;color:#dfeedd}.instruction-card p{color:#9fbcb0;line-height:1.7;font-size:11px;margin:6px 0 0}.right-footer{font-size:10px;line-height:1.8;color:#6f9288;margin:26px 2px 0}.history-list{max-height:400px;overflow:auto}.history-entry{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid #24433d}.history-entry strong{font-size:11px}.history-entry small{display:block;color:#92a99e;font-size:10px;margin-top:4px}.range-table{width:100%;border-collapse:collapse;font-size:11px;margin:16px 0}.range-table td,.range-table th{border-bottom:1px solid #294a40;padding:10px 3px;text-align:left}.range-table th{color:#91b2a5}.rule-divider{height:1px;background:#315047;margin:20px 0}.tab-pane h3{font-family:var(--display)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,50px);opacity:0;pointer-events:none;background:#e7c88e;color:#182a25;font-size:13px;font-weight:800;padding:12px 22px;border-radius:12px;z-index:25;box-shadow:0 10px 32px #000a;transition:all .15s}.toast.visible{opacity:1;transform:translate(-50%,0)}.help-modal{border:1px solid #527f70;border-radius:16px;background:#102829;color:#dbeade;width:min(540px,92%);box-shadow:0 20px 70px #0009}.help-modal::backdrop{background:#041217c9}.help-inner{padding:12px 18px 18px}.help-inner p{line-height:1.8;color:#c3ddcb;font-size:13px}.help-top{display:flex;justify-content:space-between;align-items:center}.help-top h2{font:700 25px var(--display)}.icon-button{font-size:25px;color:#b7d3c4;background:none;border:0}.help-caveat{font-size:11px!important;color:#9bb3a8!important;padding:12px;border:1px solid #43685a;border-radius:8px}
+@media(max-width:1340px){.main-layout{grid-template-columns:245px minmax(420px,1fr) 275px;gap:15px;padding:25px 18px}.felt-frame{height:435px}.seat{width:108px}.seat-0{width:120px}.seat-1{left:18%}.seat-7{left:82%}.seat-3{left:19%}.seat-5{left:81%}.seat-4{left:49%}.felt-table{left:11%;right:11%;top:21%;bottom:17%}.playing-card{height:53px;width:37px}.board-cards{gap:4px}}
+@media(max-width:1080px){.main-layout{grid-template-columns:minmax(0,1fr) 315px}.left-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.sidebar-title{padding:10px}.sidebar-title h1{font-size:25px}.sidebar-title p{margin-bottom:0}.panel-card{margin-bottom:0}.left-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.left-bottom p{max-width:420px}.felt-frame{height:490px}.center-panel{min-width:0}}
+@media(max-width:800px){.site-header{height:68px;padding:0 16px}.header-center{display:none}.main-layout{display:block;padding:16px 13px 50px}.left-panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:21px}.sidebar-title{grid-column:1/-1}.sidebar-title h1 br{display:none}.sidebar-title h1{font-size:29px}.left-bottom{grid-column:1/-1}.table-head{margin:9px 0 16px}.table-head h2{font-size:21px}.right-panel{margin-top:17px;min-height:0}.right-heading p{margin-bottom:10px}}
+@media(max-width:520px){.site-header{padding:0 12px}.brand{min-width:0}.brand strong{font-size:25px}.brand small{font-size:7px}.brand-mark{width:34px;height:34px;font-size:21px}.header-actions{gap:5px}.header-actions .text-button{display:none}.top-new{font-size:12px;padding:9px}.left-panel{display:block}.panel-card{margin:10px 0}.sidebar-title{padding:5px}.sidebar-title h1{font-size:27px}.sidebar-title p{font-size:11px}.settings-card{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.settings-card .section-caption{grid-column:1/-1;margin:0}.settings-card>label{margin:5px 0 0;font-size:10px}.settings-card select{font-size:10px}.setting-note{grid-column:1/-1;margin:0;padding-top:8px}.progress-card .stat-grid{grid-template-columns:repeat(4,1fr)}.progress-card .stat-grid strong{font-size:19px}.progress-card .stat-grid label{font-size:9px}.progress-card .stat-subheading,.progress-card #positionStats{display:none}.left-bottom{display:none}.felt-frame{height:400px;border-radius:14px}.felt-table{top:22%;bottom:21%;left:10%;right:10%;border-width:10px}.felt-wordmark{font-size:10px;letter-spacing:3px}.seat{width:83px;min-height:69px;padding:4px 5px;border-radius:8px}.seat-0{width:92px;top:84%}.seat-1{left:18%;top:79%}.seat-2{left:12%;top:47%}.seat-3{left:17%;top:14%}.seat-4{left:49%;top:9%}.seat-5{left:83%;top:14%}.seat-6{left:88%;top:47%}.seat-7{left:82%;top:79%}.avatar{height:17px;width:17px;font-size:10px}.seat-top{gap:4px}.seat-name{font-size:9px}.seat-meta{font-size:8px}.mini-cards{height:24px;margin-top:3px}.mini-cards .playing-card{height:23px;width:16px}.mini-cards .playing-card .corner{font-size:8px;left:2px}.mini-cards .playing-card .pip{font-size:10px}.seat-bottom strong{font-size:8px}.seat-bottom small{font-size:7px;max-width:40px}.bet-chip{font-size:8px;padding:2px 5px;bottom:-16px}.board-center{top:30%}.pot-value{font-size:23px}.board-cards{height:48px;gap:3px}.board-cards .playing-card{height:43px;width:29px;border-radius:4px}.board-cards .playing-card .corner{font-size:11px}.board-cards .playing-card .pip{font-size:18px}.street-label{margin-top:4px}.stage-banner{font-size:10px;padding:9px}.decision-panel{padding:15px}.decision-head-right small{display:none}.hero-identity{gap:10px}.hero-cards .playing-card{height:56px;width:40px}.decision-context{gap:7px;font-size:10px}.decision-context strong{margin-left:3px;font-size:10px}.right-panel{padding:16px}.table-tags span{font-size:8px;padding:5px}.table-head{align-items:start}}
+
+  </style>
+  <script>
+/* Exact Cash V4B preflop study appendix, expanded from the user’s reference. */
+const CASH_V4B_CHART = {"rfi:UTG":{"raiseBB":2.5,"callBB":null,"hands":{"44":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"A5s":{"raise":1.0},"A4s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QTs":{"raise":1.0},"QJs":{"raise":1.0},"JTs":{"raise":1.0},"T9s":{"raise":1.0},"98s":{"raise":1.0},"87s":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0}}},"rfi:UTG+1":{"raiseBB":2.5,"callBB":null,"hands":{"33":{"raise":1.0},"44":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"A8s":{"raise":1.0},"ATs":{"raise":1.0},"AKs":{"raise":1.0},"A9s":{"raise":1.0},"A3s":{"raise":1.0},"A5s":{"raise":1.0},"A4s":{"raise":1.0},"KJs":{"raise":1.0},"KTs":{"raise":1.0},"KQs":{"raise":1.0},"K9s":{"raise":1.0},"QTs":{"raise":1.0},"QJs":{"raise":1.0},"JTs":{"raise":1.0},"J9s":{"raise":1.0},"T9s":{"raise":1.0},"98s":{"raise":1.0},"87s":{"raise":1.0},"76s":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0}}},"rfi:LJ":{"raiseBB":2.5,"callBB":null,"hands":{"33":{"raise":1.0},"44":{"raise":1.0},"22":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"A2s":{"raise":1.0},"AJs":{"raise":1.0},"A8s":{"raise":1.0},"ATs":{"raise":1.0},"AKs":{"raise":1.0},"A4s":{"raise":1.0},"A3s":{"raise":1.0},"A6s":{"raise":1.0},"A9s":{"raise":1.0},"A7s":{"raise":1.0},"A5s":{"raise":1.0},"KJs":{"raise":1.0},"KTs":{"raise":1.0},"KQs":{"raise":1.0},"K9s":{"raise":1.0},"QTs":{"raise":1.0},"Q9s":{"raise":1.0},"QJs":{"raise":1.0},"JTs":{"raise":1.0},"J9s":{"raise":1.0},"T8s":{"raise":1.0},"T9s":{"raise":1.0},"98s":{"raise":1.0},"87s":{"raise":1.0},"76s":{"raise":1.0},"65s":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KJo":{"raise":1.0},"KQo":{"raise":1.0}}},"rfi:HJ":{"raiseBB":2.5,"callBB":null,"hands":{"33":{"raise":1.0},"44":{"raise":1.0},"22":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"A2s":{"raise":1.0},"AJs":{"raise":1.0},"A8s":{"raise":1.0},"ATs":{"raise":1.0},"AKs":{"raise":1.0},"A4s":{"raise":1.0},"A3s":{"raise":1.0},"A6s":{"raise":1.0},"A9s":{"raise":1.0},"A7s":{"raise":1.0},"A5s":{"raise":1.0},"K8s":{"raise":1.0},"KTs":{"raise":1.0},"K5s":{"raise":1.0},"KQs":{"raise":1.0},"K9s":{"raise":1.0},"K7s":{"raise":1.0},"K6s":{"raise":1.0},"KJs":{"raise":1.0},"QTs":{"raise":1.0},"Q8s":{"raise":1.0},"Q9s":{"raise":1.0},"QJs":{"raise":1.0},"JTs":{"raise":1.0},"J8s":{"raise":1.0},"J9s":{"raise":1.0},"T8s":{"raise":1.0},"T9s":{"raise":1.0},"97s":{"raise":1.0},"98s":{"raise":1.0},"86s":{"raise":1.0},"87s":{"raise":1.0},"76s":{"raise":1.0},"65s":{"raise":1.0},"54s":{"raise":1.0},"A9o":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"A8o":{"raise":1.0},"AJo":{"raise":1.0},"ATo":{"raise":1.0},"KTo":{"raise":1.0},"KJo":{"raise":1.0},"KQo":{"raise":1.0},"QJo":{"raise":1.0}}},"rfi:CO":{"raiseBB":2.5,"callBB":null,"hands":{"33":{"raise":1.0},"44":{"raise":1.0},"22":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"A2s":{"raise":1.0},"AJs":{"raise":1.0},"A8s":{"raise":1.0},"ATs":{"raise":1.0},"AKs":{"raise":1.0},"A4s":{"raise":1.0},"A3s":{"raise":1.0},"A6s":{"raise":1.0},"A9s":{"raise":1.0},"A7s":{"raise":1.0},"A5s":{"raise":1.0},"K3s":{"raise":1.0},"K4s":{"raise":1.0},"K9s":{"raise":1.0},"K8s":{"raise":1.0},"KTs":{"raise":1.0},"K5s":{"raise":1.0},"KQs":{"raise":1.0},"K2s":{"raise":1.0},"K7s":{"raise":1.0},"K6s":{"raise":1.0},"KJs":{"raise":1.0},"Q7s":{"raise":1.0},"QJs":{"raise":1.0},"Q6s":{"raise":1.0},"Q8s":{"raise":1.0},"QTs":{"raise":1.0},"Q9s":{"raise":1.0},"JTs":{"raise":1.0},"J8s":{"raise":1.0},"J9s":{"raise":1.0},"J7s":{"raise":1.0},"T8s":{"raise":1.0},"T9s":{"raise":1.0},"T7s":{"raise":1.0},"98s":{"raise":1.0},"97s":{"raise":1.0},"96s":{"raise":1.0},"86s":{"raise":1.0},"87s":{"raise":1.0},"75s":{"raise":1.0},"76s":{"raise":1.0},"65s":{"raise":1.0},"64s":{"raise":1.0},"53s":{"raise":1.0},"54s":{"raise":1.0},"A6o":{"raise":1.0},"A5o":{"raise":1.0},"A9o":{"raise":1.0},"AQo":{"raise":1.0},"A7o":{"raise":1.0},"AKo":{"raise":1.0},"A8o":{"raise":1.0},"AJo":{"raise":1.0},"ATo":{"raise":1.0},"A4o":{"raise":1.0},"KTo":{"raise":1.0},"KJo":{"raise":1.0},"KQo":{"raise":1.0},"K9o":{"raise":1.0},"QJo":{"raise":1.0},"QTo":{"raise":1.0},"JTo":{"raise":1.0}}},"rfi:BTN":{"raiseBB":2.5,"callBB":null,"hands":{"33":{"raise":1.0},"44":{"raise":1.0},"22":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"A2s":{"raise":1.0},"AJs":{"raise":1.0},"A8s":{"raise":1.0},"ATs":{"raise":1.0},"AKs":{"raise":1.0},"A4s":{"raise":1.0},"A3s":{"raise":1.0},"A6s":{"raise":1.0},"A9s":{"raise":1.0},"A7s":{"raise":1.0},"A5s":{"raise":1.0},"K3s":{"raise":1.0},"K4s":{"raise":1.0},"K9s":{"raise":1.0},"K8s":{"raise":1.0},"KTs":{"raise":1.0},"K5s":{"raise":1.0},"KQs":{"raise":1.0},"K2s":{"raise":1.0},"K7s":{"raise":1.0},"K6s":{"raise":1.0},"KJs":{"raise":1.0},"Q7s":{"raise":1.0},"QJs":{"raise":1.0},"Q5s":{"raise":1.0},"Q6s":{"raise":1.0},"Q4s":{"raise":1.0},"Q8s":{"raise":1.0},"Q3s":{"raise":1.0},"QTs":{"raise":1.0},"Q2s":{"raise":1.0},"Q9s":{"raise":1.0},"J4s":{"raise":1.0},"J8s":{"raise":1.0},"J7s":{"raise":1.0},"J2s":{"raise":1.0},"JTs":{"raise":1.0},"J9s":{"raise":1.0},"J6s":{"raise":1.0},"J5s":{"raise":1.0},"J3s":{"raise":1.0},"T6s":{"raise":1.0},"T9s":{"raise":1.0},"T7s":{"raise":1.0},"T5s":{"raise":1.0},"T8s":{"raise":1.0},"T4s":{"raise":1.0},"98s":{"raise":1.0},"95s":{"raise":1.0},"97s":{"raise":1.0},"96s":{"raise":1.0},"86s":{"raise":1.0},"85s":{"raise":1.0},"87s":{"raise":1.0},"74s":{"raise":1.0},"75s":{"raise":1.0},"76s":{"raise":1.0},"65s":{"raise":1.0},"63s":{"raise":1.0},"64s":{"raise":1.0},"53s":{"raise":1.0},"54s":{"raise":1.0},"43s":{"raise":1.0},"A6o":{"raise":1.0},"A5o":{"raise":1.0},"A9o":{"raise":1.0},"AQo":{"raise":1.0},"A7o":{"raise":1.0},"AKo":{"raise":1.0},"A8o":{"raise":1.0},"AJo":{"raise":1.0},"A2o":{"raise":1.0},"ATo":{"raise":1.0},"A4o":{"raise":1.0},"A3o":{"raise":1.0},"KTo":{"raise":1.0},"K8o":{"raise":1.0},"K6o":{"raise":1.0},"KQo":{"raise":1.0},"K5o":{"raise":1.0},"K7o":{"raise":1.0},"K9o":{"raise":1.0},"KJo":{"raise":1.0},"Q9o":{"raise":1.0},"QTo":{"raise":1.0},"QJo":{"raise":1.0},"Q8o":{"raise":1.0},"J8o":{"raise":1.0},"JTo":{"raise":1.0},"J9o":{"raise":1.0},"T8o":{"raise":1.0},"T9o":{"raise":1.0},"98o":{"raise":1.0},"87o":{"raise":1.0},"76o":{"raise":1.0}}},"rfi:SB":{"raiseBB":3.0,"callBB":null,"hands":{"33":{"raise":1.0},"44":{"raise":1.0},"22":{"raise":1.0},"AA":{"raise":1.0},"77":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"66":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"55":{"raise":1.0},"AQs":{"raise":1.0},"A2s":{"raise":1.0},"AJs":{"raise":1.0},"A8s":{"raise":1.0},"ATs":{"raise":1.0},"AKs":{"raise":1.0},"A4s":{"raise":1.0},"A3s":{"raise":1.0},"A6s":{"raise":1.0},"A9s":{"raise":1.0},"A7s":{"raise":1.0},"A5s":{"raise":1.0},"K3s":{"raise":1.0},"K4s":{"raise":1.0},"K9s":{"raise":1.0},"K8s":{"raise":1.0},"KTs":{"raise":1.0},"K5s":{"raise":1.0},"KQs":{"raise":1.0},"K2s":{"raise":1.0},"K7s":{"raise":1.0},"K6s":{"raise":1.0},"KJs":{"raise":1.0},"Q7s":{"raise":1.0},"QJs":{"raise":1.0},"Q5s":{"raise":1.0},"Q6s":{"raise":1.0},"Q4s":{"raise":1.0},"Q8s":{"raise":1.0},"Q3s":{"raise":1.0},"QTs":{"raise":1.0},"Q2s":{"raise":1.0},"Q9s":{"raise":1.0},"J4s":{"raise":1.0},"J8s":{"raise":1.0},"J7s":{"raise":1.0},"JTs":{"raise":1.0},"J9s":{"raise":1.0},"J6s":{"raise":1.0},"J5s":{"raise":1.0},"T8s":{"raise":1.0},"T6s":{"raise":1.0},"T9s":{"raise":1.0},"T7s":{"raise":1.0},"98s":{"raise":1.0},"95s":{"raise":1.0},"97s":{"raise":1.0},"96s":{"raise":1.0},"86s":{"raise":1.0},"85s":{"raise":1.0},"87s":{"raise":1.0},"75s":{"raise":1.0},"76s":{"raise":1.0},"65s":{"raise":1.0},"64s":{"raise":1.0},"53s":{"raise":1.0},"54s":{"raise":1.0},"43s":{"raise":1.0},"A6o":{"raise":1.0},"A5o":{"raise":1.0},"A9o":{"raise":1.0},"AQo":{"raise":1.0},"A7o":{"raise":1.0},"AKo":{"raise":1.0},"A8o":{"raise":1.0},"AJo":{"raise":1.0},"A2o":{"raise":1.0},"ATo":{"raise":1.0},"A4o":{"raise":1.0},"A3o":{"raise":1.0},"KTo":{"raise":1.0},"K8o":{"raise":1.0},"K6o":{"raise":1.0},"KQo":{"raise":1.0},"K7o":{"raise":1.0},"K9o":{"raise":1.0},"KJo":{"raise":1.0},"Q9o":{"raise":1.0},"QJo":{"raise":1.0},"QTo":{"raise":1.0},"JTo":{"raise":1.0},"J9o":{"raise":1.0},"T9o":{"raise":1.0}}},"open:UTG+1:UTG":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"KQs":{"call":1.0}}},"open:LJ:UTG":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"KQs":{"call":1.0}}},"open:LJ:UTG+1":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"KQs":{"call":1.0}}},"open:HJ:UTG":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"KQs":{"call":1.0}}},"open:HJ:UTG+1":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"KQs":{"call":1.0}}},"open:HJ:LJ":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"KQs":{"call":1.0}}},"open:CO:UTG":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"fold":0.76}}},"open:CO:UTG+1":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"fold":0.76}}},"open:CO:LJ":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"fold":0.76}}},"open:CO:HJ":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"KQs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A9s":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.35,"call":0.65},"A2s":{"raise":0.35,"call":0.65},"A5s":{"raise":0.35,"call":0.65},"A4s":{"raise":0.35,"call":0.65},"KJs":{"raise":0.35,"call":0.65},"KTs":{"raise":0.35,"call":0.65},"QTs":{"raise":0.35,"call":0.65},"QJs":{"raise":0.35,"call":0.65},"JTs":{"raise":0.35,"call":0.65},"T9s":{"raise":0.35,"call":0.65},"98s":{"raise":0.35,"call":0.65},"87s":{"raise":0.35,"call":0.65},"76s":{"raise":0.35,"call":0.65},"K9s":{"raise":0.35,"fold":0.65}}},"open:BTN:UTG":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"fold":0.76}}},"open:BTN:UTG+1":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"fold":0.76}}},"open:BTN:LJ":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"fold":0.76}}},"open:BTN:HJ":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"KQs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A9s":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.35,"call":0.65},"A2s":{"raise":0.35,"call":0.65},"A5s":{"raise":0.35,"call":0.65},"A4s":{"raise":0.35,"call":0.65},"KJs":{"raise":0.35,"call":0.65},"KTs":{"raise":0.35,"call":0.65},"QTs":{"raise":0.35,"call":0.65},"QJs":{"raise":0.35,"call":0.65},"JTs":{"raise":0.35,"call":0.65},"T9s":{"raise":0.35,"call":0.65},"98s":{"raise":0.35,"call":0.65},"87s":{"raise":0.35,"call":0.65},"76s":{"raise":0.35,"call":0.65},"K9s":{"raise":0.35,"fold":0.65}}},"open:BTN:CO":{"raiseBB":8.0,"callBB":2.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"66":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"65s":{"call":1.0},"A3s":{"raise":0.52,"call":0.48},"A2s":{"raise":0.52,"call":0.48},"A5s":{"raise":0.52,"call":0.48},"A4s":{"raise":0.52,"call":0.48},"QTs":{"raise":0.52,"call":0.48},"JTs":{"raise":0.52,"call":0.48},"T9s":{"raise":0.52,"call":0.48},"98s":{"raise":0.52,"call":0.48},"87s":{"raise":0.52,"call":0.48},"76s":{"raise":0.52,"call":0.48},"K9s":{"raise":0.52,"fold":0.48}}},"open:SB:UTG":{"raiseBB":10.0,"callBB":2.0,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"99":{"call":1.0},"KQs":{"raise":0.24,"call":0.76},"A3s":{"raise":0.24,"fold":0.76},"A2s":{"raise":0.24,"fold":0.76},"A5s":{"raise":0.24,"fold":0.76},"A4s":{"raise":0.24,"fold":0.76},"KJs":{"raise":0.24,"fold":0.76},"KTs":{"raise":0.24,"fold":0.76},"K9s":{"raise":0.24,"fold":0.76},"QTs":{"raise":0.24,"fold":0.76},"QJs":{"raise":0.24,"fold":0.76},"JTs":{"raise":0.24,"fold":0.76},"T9s":{"raise":0.24,"fold":0.76},"98s":{"raise":0.24,"fold":0.76},"87s":{"raise":0.24,"fold":0.76},"76s":{"raise":0.24,"fold":0.76}}},"open:SB:UTG+1":{"raiseBB":10.0,"callBB":2.0,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"99":{"call":1.0},"KQs":{"raise":0.24,"call":0.76},"A3s":{"raise":0.24,"fold":0.76},"A2s":{"raise":0.24,"fold":0.76},"A5s":{"raise":0.24,"fold":0.76},"A4s":{"raise":0.24,"fold":0.76},"KJs":{"raise":0.24,"fold":0.76},"KTs":{"raise":0.24,"fold":0.76},"K9s":{"raise":0.24,"fold":0.76},"QTs":{"raise":0.24,"fold":0.76},"QJs":{"raise":0.24,"fold":0.76},"JTs":{"raise":0.24,"fold":0.76},"T9s":{"raise":0.24,"fold":0.76},"98s":{"raise":0.24,"fold":0.76},"87s":{"raise":0.24,"fold":0.76},"76s":{"raise":0.24,"fold":0.76}}},"open:SB:LJ":{"raiseBB":10.0,"callBB":2.0,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"99":{"call":1.0},"KQs":{"raise":0.24,"call":0.76},"A3s":{"raise":0.24,"fold":0.76},"A2s":{"raise":0.24,"fold":0.76},"A5s":{"raise":0.24,"fold":0.76},"A4s":{"raise":0.24,"fold":0.76},"KJs":{"raise":0.24,"fold":0.76},"KTs":{"raise":0.24,"fold":0.76},"K9s":{"raise":0.24,"fold":0.76},"QTs":{"raise":0.24,"fold":0.76},"QJs":{"raise":0.24,"fold":0.76},"JTs":{"raise":0.24,"fold":0.76},"T9s":{"raise":0.24,"fold":0.76},"98s":{"raise":0.24,"fold":0.76},"87s":{"raise":0.24,"fold":0.76},"76s":{"raise":0.24,"fold":0.76}}},"open:SB:HJ":{"raiseBB":10.0,"callBB":2.0,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"KQs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"99":{"call":1.0},"A3s":{"raise":0.35,"fold":0.65},"A2s":{"raise":0.35,"fold":0.65},"A5s":{"raise":0.35,"fold":0.65},"A4s":{"raise":0.35,"fold":0.65},"KJs":{"raise":0.35,"fold":0.65},"KTs":{"raise":0.35,"fold":0.65},"K9s":{"raise":0.35,"fold":0.65},"QTs":{"raise":0.35,"fold":0.65},"QJs":{"raise":0.35,"fold":0.65},"JTs":{"raise":0.35,"fold":0.65},"T9s":{"raise":0.35,"fold":0.65},"98s":{"raise":0.35,"fold":0.65},"87s":{"raise":0.35,"fold":0.65},"76s":{"raise":0.35,"fold":0.65}}},"open:SB:CO":{"raiseBB":10.0,"callBB":null,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0},"A3s":{"raise":0.52,"fold":0.48},"A2s":{"raise":0.52,"fold":0.48},"A5s":{"raise":0.52,"fold":0.48},"A4s":{"raise":0.52,"fold":0.48},"K9s":{"raise":0.52,"fold":0.48},"QTs":{"raise":0.52,"fold":0.48},"JTs":{"raise":0.52,"fold":0.48},"T9s":{"raise":0.52,"fold":0.48},"98s":{"raise":0.52,"fold":0.48},"87s":{"raise":0.52,"fold":0.48},"76s":{"raise":0.52,"fold":0.48}}},"open:SB:BTN":{"raiseBB":10.0,"callBB":null,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0},"A3s":{"raise":0.52,"fold":0.48},"A2s":{"raise":0.52,"fold":0.48},"A5s":{"raise":0.52,"fold":0.48},"A4s":{"raise":0.52,"fold":0.48},"K9s":{"raise":0.52,"fold":0.48},"QTs":{"raise":0.52,"fold":0.48},"JTs":{"raise":0.52,"fold":0.48},"T9s":{"raise":0.52,"fold":0.48},"98s":{"raise":0.52,"fold":0.48},"87s":{"raise":0.52,"fold":0.48},"76s":{"raise":0.52,"fold":0.48}}},"open:BB:UTG":{"raiseBB":10.0,"callBB":1.5,"hands":{"QQ":{"raise":1.0},"AA":{"raise":1.0},"JJ":{"raise":1.0},"KK":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"TT":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"AJs":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"K8s":{"call":1.0},"Q8s":{"call":1.0},"Q9s":{"call":1.0},"J8s":{"call":1.0},"J9s":{"call":1.0},"T8s":{"call":1.0},"97s":{"call":1.0},"86s":{"call":1.0},"75s":{"call":1.0},"65s":{"call":1.0},"64s":{"call":1.0},"AQo":{"call":1.0},"ATo":{"call":1.0},"AJo":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"KQo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76}}},"open:BB:UTG+1":{"raiseBB":10.0,"callBB":1.5,"hands":{"QQ":{"raise":1.0},"AA":{"raise":1.0},"JJ":{"raise":1.0},"KK":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"TT":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"AJs":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"K8s":{"call":1.0},"Q8s":{"call":1.0},"Q9s":{"call":1.0},"J8s":{"call":1.0},"J9s":{"call":1.0},"T8s":{"call":1.0},"97s":{"call":1.0},"86s":{"call":1.0},"75s":{"call":1.0},"65s":{"call":1.0},"64s":{"call":1.0},"AQo":{"call":1.0},"ATo":{"call":1.0},"AJo":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"KQo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76}}},"open:BB:LJ":{"raiseBB":10.0,"callBB":1.5,"hands":{"QQ":{"raise":1.0},"AA":{"raise":1.0},"JJ":{"raise":1.0},"KK":{"raise":1.0},"AKs":{"raise":1.0},"AQs":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"TT":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"AJs":{"call":1.0},"A8s":{"call":1.0},"ATs":{"call":1.0},"A6s":{"call":1.0},"A9s":{"call":1.0},"A7s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"K8s":{"call":1.0},"Q8s":{"call":1.0},"Q9s":{"call":1.0},"J8s":{"call":1.0},"J9s":{"call":1.0},"T8s":{"call":1.0},"97s":{"call":1.0},"86s":{"call":1.0},"75s":{"call":1.0},"65s":{"call":1.0},"64s":{"call":1.0},"AQo":{"call":1.0},"ATo":{"call":1.0},"AJo":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"KQo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.24,"call":0.76},"A2s":{"raise":0.24,"call":0.76},"A5s":{"raise":0.24,"call":0.76},"A4s":{"raise":0.24,"call":0.76},"KJs":{"raise":0.24,"call":0.76},"KTs":{"raise":0.24,"call":0.76},"KQs":{"raise":0.24,"call":0.76},"K9s":{"raise":0.24,"call":0.76},"QTs":{"raise":0.24,"call":0.76},"QJs":{"raise":0.24,"call":0.76},"JTs":{"raise":0.24,"call":0.76},"T9s":{"raise":0.24,"call":0.76},"98s":{"raise":0.24,"call":0.76},"87s":{"raise":0.24,"call":0.76},"76s":{"raise":0.24,"call":0.76}}},"open:BB:HJ":{"raiseBB":10.0,"callBB":1.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"KQs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"99":{"call":1.0},"66":{"call":1.0},"88":{"call":1.0},"55":{"call":1.0},"A9s":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"K3s":{"call":1.0},"K4s":{"call":1.0},"K8s":{"call":1.0},"K5s":{"call":1.0},"K2s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"Q7s":{"call":1.0},"Q8s":{"call":1.0},"Q9s":{"call":1.0},"Q6s":{"call":1.0},"J8s":{"call":1.0},"J9s":{"call":1.0},"T8s":{"call":1.0},"97s":{"call":1.0},"86s":{"call":1.0},"75s":{"call":1.0},"65s":{"call":1.0},"64s":{"call":1.0},"ATo":{"call":1.0},"AJo":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"KQo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.35,"call":0.65},"A2s":{"raise":0.35,"call":0.65},"A5s":{"raise":0.35,"call":0.65},"A4s":{"raise":0.35,"call":0.65},"KJs":{"raise":0.35,"call":0.65},"KTs":{"raise":0.35,"call":0.65},"K9s":{"raise":0.35,"call":0.65},"QTs":{"raise":0.35,"call":0.65},"QJs":{"raise":0.35,"call":0.65},"JTs":{"raise":0.35,"call":0.65},"T9s":{"raise":0.35,"call":0.65},"98s":{"raise":0.35,"call":0.65},"87s":{"raise":0.35,"call":0.65},"76s":{"raise":0.35,"call":0.65}}},"open:BB:CO":{"raiseBB":10.0,"callBB":1.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"66":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"K3s":{"call":1.0},"K4s":{"call":1.0},"K8s":{"call":1.0},"K5s":{"call":1.0},"K2s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"Q7s":{"call":1.0},"Q5s":{"call":1.0},"Q6s":{"call":1.0},"Q4s":{"call":1.0},"Q8s":{"call":1.0},"Q3s":{"call":1.0},"Q2s":{"call":1.0},"Q9s":{"call":1.0},"J4s":{"call":1.0},"J8s":{"call":1.0},"J7s":{"call":1.0},"J2s":{"call":1.0},"J9s":{"call":1.0},"J6s":{"call":1.0},"J5s":{"call":1.0},"J3s":{"call":1.0},"T6s":{"call":1.0},"T7s":{"call":1.0},"T5s":{"call":1.0},"T8s":{"call":1.0},"T4s":{"call":1.0},"T3s":{"call":1.0},"T2s":{"call":1.0},"95s":{"call":1.0},"96s":{"call":1.0},"92s":{"call":1.0},"97s":{"call":1.0},"94s":{"call":1.0},"93s":{"call":1.0},"86s":{"call":1.0},"84s":{"call":1.0},"85s":{"call":1.0},"82s":{"call":1.0},"83s":{"call":1.0},"74s":{"call":1.0},"75s":{"call":1.0},"72s":{"call":1.0},"73s":{"call":1.0},"63s":{"call":1.0},"65s":{"call":1.0},"62s":{"call":1.0},"64s":{"call":1.0},"52s":{"call":1.0},"53s":{"call":1.0},"54s":{"call":1.0},"42s":{"call":1.0},"43s":{"call":1.0},"32s":{"call":1.0},"A9o":{"call":1.0},"ATo":{"call":1.0},"A8o":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.52,"call":0.48},"A2s":{"raise":0.52,"call":0.48},"A5s":{"raise":0.52,"call":0.48},"A4s":{"raise":0.52,"call":0.48},"K9s":{"raise":0.52,"call":0.48},"QTs":{"raise":0.52,"call":0.48},"JTs":{"raise":0.52,"call":0.48},"T9s":{"raise":0.52,"call":0.48},"98s":{"raise":0.52,"call":0.48},"87s":{"raise":0.52,"call":0.48},"76s":{"raise":0.52,"call":0.48}}},"open:BB:BTN":{"raiseBB":10.0,"callBB":1.5,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"66":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"K3s":{"call":1.0},"K4s":{"call":1.0},"K8s":{"call":1.0},"K5s":{"call":1.0},"K2s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"Q7s":{"call":1.0},"Q5s":{"call":1.0},"Q6s":{"call":1.0},"Q4s":{"call":1.0},"Q8s":{"call":1.0},"Q3s":{"call":1.0},"Q2s":{"call":1.0},"Q9s":{"call":1.0},"J4s":{"call":1.0},"J8s":{"call":1.0},"J7s":{"call":1.0},"J2s":{"call":1.0},"J9s":{"call":1.0},"J6s":{"call":1.0},"J5s":{"call":1.0},"J3s":{"call":1.0},"T6s":{"call":1.0},"T7s":{"call":1.0},"T5s":{"call":1.0},"T8s":{"call":1.0},"T4s":{"call":1.0},"T3s":{"call":1.0},"T2s":{"call":1.0},"95s":{"call":1.0},"96s":{"call":1.0},"92s":{"call":1.0},"97s":{"call":1.0},"94s":{"call":1.0},"93s":{"call":1.0},"86s":{"call":1.0},"84s":{"call":1.0},"85s":{"call":1.0},"82s":{"call":1.0},"83s":{"call":1.0},"74s":{"call":1.0},"75s":{"call":1.0},"72s":{"call":1.0},"73s":{"call":1.0},"63s":{"call":1.0},"65s":{"call":1.0},"62s":{"call":1.0},"64s":{"call":1.0},"52s":{"call":1.0},"53s":{"call":1.0},"54s":{"call":1.0},"42s":{"call":1.0},"43s":{"call":1.0},"32s":{"call":1.0},"A9o":{"call":1.0},"ATo":{"call":1.0},"A8o":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.52,"call":0.48},"A2s":{"raise":0.52,"call":0.48},"A5s":{"raise":0.52,"call":0.48},"A4s":{"raise":0.52,"call":0.48},"K9s":{"raise":0.52,"call":0.48},"QTs":{"raise":0.52,"call":0.48},"JTs":{"raise":0.52,"call":0.48},"T9s":{"raise":0.52,"call":0.48},"98s":{"raise":0.52,"call":0.48},"87s":{"raise":0.52,"call":0.48},"76s":{"raise":0.52,"call":0.48}}},"open:BB:SB":{"raiseBB":10.0,"callBB":2.0,"hands":{"AA":{"raise":1.0},"JJ":{"raise":1.0},"TT":{"raise":1.0},"99":{"raise":1.0},"88":{"raise":1.0},"KK":{"raise":1.0},"QQ":{"raise":1.0},"AQs":{"raise":1.0},"AJs":{"raise":1.0},"AKs":{"raise":1.0},"ATs":{"raise":1.0},"A9s":{"raise":1.0},"KJs":{"raise":1.0},"KQs":{"raise":1.0},"KTs":{"raise":1.0},"QJs":{"raise":1.0},"AQo":{"raise":1.0},"AKo":{"raise":1.0},"AJo":{"raise":1.0},"KQo":{"raise":1.0},"33":{"call":1.0},"44":{"call":1.0},"22":{"call":1.0},"77":{"call":1.0},"66":{"call":1.0},"55":{"call":1.0},"A8s":{"call":1.0},"A7s":{"call":1.0},"A6s":{"call":1.0},"K3s":{"call":1.0},"K4s":{"call":1.0},"K8s":{"call":1.0},"K5s":{"call":1.0},"K2s":{"call":1.0},"K7s":{"call":1.0},"K6s":{"call":1.0},"Q7s":{"call":1.0},"Q5s":{"call":1.0},"Q6s":{"call":1.0},"Q4s":{"call":1.0},"Q8s":{"call":1.0},"Q3s":{"call":1.0},"Q2s":{"call":1.0},"Q9s":{"call":1.0},"J4s":{"call":1.0},"J8s":{"call":1.0},"J7s":{"call":1.0},"J2s":{"call":1.0},"J9s":{"call":1.0},"J6s":{"call":1.0},"J5s":{"call":1.0},"J3s":{"call":1.0},"T6s":{"call":1.0},"T7s":{"call":1.0},"T5s":{"call":1.0},"T8s":{"call":1.0},"T4s":{"call":1.0},"T3s":{"call":1.0},"T2s":{"call":1.0},"95s":{"call":1.0},"96s":{"call":1.0},"92s":{"call":1.0},"97s":{"call":1.0},"94s":{"call":1.0},"93s":{"call":1.0},"86s":{"call":1.0},"84s":{"call":1.0},"85s":{"call":1.0},"82s":{"call":1.0},"83s":{"call":1.0},"74s":{"call":1.0},"75s":{"call":1.0},"72s":{"call":1.0},"73s":{"call":1.0},"63s":{"call":1.0},"65s":{"call":1.0},"62s":{"call":1.0},"64s":{"call":1.0},"52s":{"call":1.0},"53s":{"call":1.0},"54s":{"call":1.0},"42s":{"call":1.0},"43s":{"call":1.0},"32s":{"call":1.0},"A9o":{"call":1.0},"ATo":{"call":1.0},"A8o":{"call":1.0},"KTo":{"call":1.0},"KJo":{"call":1.0},"QJo":{"call":1.0},"QTo":{"call":1.0},"JTo":{"call":1.0},"A3s":{"raise":0.52,"call":0.48},"A2s":{"raise":0.52,"call":0.48},"A5s":{"raise":0.52,"call":0.48},"A4s":{"raise":0.52,"call":0.48},"K9s":{"raise":0.52,"call":0.48},"QTs":{"raise":0.52,"call":0.48},"JTs":{"raise":0.52,"call":0.48},"T9s":{"raise":0.52,"call":0.48},"98s":{"raise":0.52,"call":0.48},"87s":{"raise":0.52,"call":0.48},"76s":{"raise":0.52,"call":0.48}}}};
+
+  </script>
+  <script>
+/* Riverlab — local cash-game practice, exact V4B preflop scoring. */
+'use strict';
+const RANKS='23456789TJQKA', SUITS='shdc';
+const POSITIONS=['BTN','SB','BB','UTG','UTG+1','LJ','HJ','CO'];
+const PREFLOP_POSITIONS=['UTG','UTG+1','LJ','HJ','CO','BTN','SB','BB'];
+const SEAT_LABELS=['You','Maya','Victor','Lena','Owen','Priya','Theo','Sam'];
+const PROFILES=['HERO','Calling station','Tight regular','Loose-aggressive','Balanced','Loose-passive','Aggressive','Tight regular'];
+const COLORS=['#eacaa1','#d6b2f3','#b5d6f3','#efa9a9','#bce3c1','#f1db9b','#d4b0b0','#b2c9e8'];
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const money=n=>'$'+(n/100).toFixed(2); // each unit = $0.01
+const bb=n=>(n/2).toFixed(n%2?1:0)+' BB';
+const ORDER=['fold','check','call','raise'];
+const PROFILES_DATA={
+  'Calling station':{open:-6,call:-25,raise:18,aggression:.28,bluff:.04},
+  'Tight regular':{open:12,call:8,raise:10,aggression:.50,bluff:.025},
+  'Loose-aggressive':{open:-12,call:-10,raise:-8,aggression:.85,bluff:.18},
+  'Balanced':{open:0,call:0,raise:0,aggression:.65,bluff:.08},
+  'Loose-passive':{open:-10,call:-14,raise:28,aggression:.16,bluff:.02},
+  'Aggressive':{open:-5,call:-8,raise:-4,aggression:.90,bluff:.17},
+};
+let game=null, session=null, feedback=null, logLines=[], lastSnapshot=null, selectedTab='coach';
+let mode='test', opponentMix='mixed', handSetup='chart';
+
+function newSession(){
+ session={hands:0,questions:0,correct:0,profit:0,history:[],byPos:{},reveals:0};
+ try{localStorage.setItem('riverlab-v4b-session',JSON.stringify(session));}catch(e){}
+}
+function loadSession(){
+ try{let s=JSON.parse(localStorage.getItem('riverlab-v4b-session')||'null'); if(s&&s.history&&s.byPos)return s;}catch(e){}
+ return {hands:0,questions:0,correct:0,profit:0,history:[],byPos:{},reveals:0};
+}
+function saveSession(){try{localStorage.setItem('riverlab-v4b-session',JSON.stringify(session))}catch(e){}}
+function orderedFrom(start){return Array.from({length:8},(_,i)=>(start+i)%8)}
+function shuffle(deck){for(let i=deck.length-1;i>0;i--){let j=rand(0,i);[deck[i],deck[j]]=[deck[j],deck[i]]}return deck}
+function deckNew(){return shuffle(Array.from(RANKS).flatMap(r=>Array.from(SUITS).map(s=>r+s)))}
+function classOf(cards){const a=cards[0],b=cards[1];if(!a||!b)return'';let r=[a[0],b[0]].sort((x,y)=>RANKS.indexOf(y)-RANKS.indexOf(x));return r[0]===r[1]?r.join(''):r.join('')+(a[1]===b[1]?'s':'o')}
+function profileForSeat(i){if(opponentMix==='recreational')return ['HERO','Calling station','Loose-passive','Calling station','Loose-aggressive','Loose-passive','Balanced','Calling station'][i];if(opponentMix==='regulars')return ['HERO','Tight regular','Balanced','Aggressive','Tight regular','Balanced','Tight regular','Balanced'][i];return PROFILES[i]}
+function createSeats(button){return SEAT_LABELS.map((name,i)=>({id:i,name,profile:profileForSeat(i),position:POSITIONS[(i-button+8)%8],stack:400,street:0,contrib:0,hole:[],folded:false,allin:false,lastAction:'',won:0,show:false}))}
+function putChips(seat,amount){let n=clamp(Math.round(amount),0,seat.stack); seat.stack-=n; seat.street+=n;seat.contrib+=n;if(!seat.stack)seat.allin=true;return n}
+function pot(){return game.seats.reduce((s,p)=>s+p.contrib,0)}
+function alive(){return game.seats.filter(p=>!p.folded)}
+function able(){return game.seats.filter(p=>!p.folded&&!p.allin)}
+function roundOrder(preflop=false){let start=(game.button+(preflop?3:1))%8;return orderedFrom(start).filter(i=>!game.seats[i].folded&&!game.seats[i].allin)}
+function appendLog(entry){logLines.push(entry);if(logLines.length>45)logLines.shift()}
+function getRecFor(seat){
+ if(game.street!=='preflop')return{status:'uncovered',reason:'V4B appendix only grades preflop. Continue playing postflop for experience.'};
+ if(seat.id!==0)return{status:'uncovered',reason:'Grading is for your decisions only.'};
+ if(game.heroPreActed)return{status:'uncovered',reason:'You already acted preflop; this later decision is outside the V4B appendix.'};
+ const v=game.voluntary;
+ let key;
+ if(!v.length){if(seat.position==='BB')return{status:'uncovered',reason:'BB walks / checked pots are outside first-in chart.'};key='rfi:'+seat.position}
+ else if(v.length===1&&v[0].kind==='raise'&&v[0].seat!==0){
+  let opener=game.seats[v[0].seat].position;
+  if(PREFLOP_POSITIONS.indexOf(opener)>=PREFLOP_POSITIONS.indexOf(seat.position))return{status:'uncovered',reason:'Opener acted later in positional order.'};
+  let required=opener==='SB'?6:5;
+  if(v[0].to!==required)return{status:'uncovered',reason:'Opponent open size differs from the V4B standard.'};
+  key='open:'+seat.position+':'+opener;
+ }else return{status:'uncovered',reason:'Limpers, cold callers, multiple raises and nonstandard lines are outside the V4B appendix.'};
+ const row=CASH_V4B_CHART[key];
+ if(!row)return{status:'uncovered',reason:'This position / opener combination has no exact V4B chart.'};
+ const cls=classOf(seat.hole);
+ return{status:'covered',key,cls,context:key.startsWith('rfi:')?'First in':'Facing '+game.seats[v[0].seat].position+' open',options:row.hands[cls]||{fold:1},raiseBB:row.raiseBB,callBB:row.callBB};
+}
+function newHand(){
+ if(!session) session=loadSession();
+ const handNo=session.hands+1;
+ const sourceKeys=Object.keys(CASH_V4B_CHART);
+ const candidates=sourceKeys.filter(k=>k.startsWith(Math.random()<.5?'rfi:':'open:'));
+ const chosen=handSetup==='chart'?candidates[rand(0,candidates.length-1)]:null;
+ const targetPos=chosen?chosen.split(':')[1]:null;
+ const button=chosen?(8-POSITIONS.indexOf(targetPos))%8:(handNo-1)%8;
+ const scriptedOpener=chosen&&chosen.startsWith('open:')?chosen.split(':')[2]:null;
+ game={handNo,button,scriptedOpener,chosen,seats:createSeats(button),deck:deckNew(),board:[],street:'preflop',currentBet:0,lastFullRaise:2,pending:[],actor:null,voluntary:[],heroPreActed:false,over:false,winnerText:'',revealAll:false,raises:0,actionCount:0,unscoredOnce:false,quizRecord:null};
+ feedback=null; lastSnapshot=null;logLines=[];
+ game.seats.forEach(p=>p.hole=[game.deck.pop(),game.deck.pop()]);
+ const sb=game.seats[(button+1)%8],big=game.seats[(button+2)%8];putChips(sb,1);putChips(big,2);game.currentBet=2;
+ appendLog(`${sb.name} posts small blind ${bb(1)} · ${big.name} posts big blind ${bb(2)}`);
+ game.pending=roundOrder(true);
+ pump();render();
+}
+function getActor(){while(game.pending.length&&(!game.seats[game.pending[0]]||game.seats[game.pending[0]].folded||game.seats[game.pending[0]].allin))game.pending.shift();return game.pending.length?game.pending[0]:null}
+function startRound(){
+ game.seats.forEach(p=>p.street=0);game.currentBet=0;game.lastFullRaise=2;game.pending=roundOrder(false);
+ if(able().length<=1)game.pending=[];
+}
+function advance(){
+ if(alive().length===1){finishHand();return}
+ if(game.street==='river'){finishHand();return}
+ if(game.street==='preflop'){game.street='flop';game.board.push(game.deck.pop(),game.deck.pop(),game.deck.pop());}
+ else if(game.street==='flop'){game.street='turn';game.board.push(game.deck.pop());}
+ else if(game.street==='turn'){game.street='river';game.board.push(game.deck.pop());}
+ appendLog('— '+game.street.toUpperCase()+' · '+game.board.map(c=>c.toUpperCase()).join(' ')+' —');
+ startRound();
+}
+function legal(seat){
+ let call=Math.max(0,game.currentBet-seat.street);
+ let max=seat.street+seat.stack;
+ const min=game.currentBet?game.currentBet+game.lastFullRaise:2;
+ return{call:Math.min(call,seat.stack),callNeeded:call,canCheck:call===0,max,min,canRaise:max>game.currentBet&&max>=min,canAllinRaise:max>game.currentBet};
+}
+function perform(seat,kind,raiseTo=null){
+ if(game.over||getActor()!==seat.id)throw Error('Not this player’s turn');
+ const lg=legal(seat),startBet=seat.street;
+ game.pending.shift();game.actor=null;game.actionCount++;
+ let actionText='';
+ if(kind==='fold'){
+  seat.folded=true;seat.lastAction='Fold';actionText=`${seat.name} folds`;
+ }else if(kind==='check'){
+  if(!lg.canCheck)throw Error('Cannot check while facing a bet');
+  seat.lastAction='Check';actionText=`${seat.name} checks`;
+ }else if(kind==='call'){
+  if(lg.callNeeded===0){seat.lastAction='Check';actionText=`${seat.name} checks`}
+  else{let paid=putChips(seat,lg.call);seat.lastAction=seat.allin?'Call · all-in':'Call';actionText=`${seat.name} calls ${bb(paid)}`;
+   if(game.street==='preflop')game.voluntary.push({seat:seat.id,kind:'call',to:seat.street});}
+ }else if(kind==='raise'||kind==='allin'){
+  let to=kind==='allin'?lg.max:Math.round(raiseTo);
+  if(to<=game.currentBet)throw Error('Raise must exceed current bet');
+  if(to>lg.max)throw Error('Not enough chips');
+  if(to<lg.min&&to!==lg.max)throw Error('Minimum raise is '+bb(lg.min));
+  let previous=game.currentBet;putChips(seat,to-seat.street);
+  game.currentBet=seat.street;
+  const delta=game.currentBet-previous;
+  if(delta>=game.lastFullRaise)game.lastFullRaise=delta;
+  game.raises++;
+  seat.lastAction=seat.allin?'All-in':'Raise';actionText=`${seat.name} ${seat.allin?'moves all-in':'raises'} to ${bb(seat.street)}`;
+  if(game.street==='preflop')game.voluntary.push({seat:seat.id,kind:'raise',to:seat.street});
+  // Every surviving player facing the new bet must answer. Short all-in reopening is not modeled.
+  game.pending=orderedFrom((seat.id+1)%8).filter(i=>{let p=game.seats[i];return!p.folded&&!p.allin&&p.street<game.currentBet});
+ }else throw Error('Unknown action');
+ if(seat.id===0&&game.street==='preflop')game.heroPreActed=true;
+ appendLog(actionText);
+ if(alive().length===1)finishHand();
+}
+function pump(){
+ let limit=160;
+ while(game&&!game.over&&limit-->0){
+  const id=getActor();
+  if(id===null){advance();continue}
+  if(id===0){game.actor=0;break}
+  const seat=game.seats[id],a=botDecision(seat);
+  try{perform(seat,a.kind,a.to)}catch(e){appendLog('Fallback: '+seat.name+' checks/calls');perform(seat,legal(seat).canCheck?'check':'call')}
+ }
+ if(limit<=0&&!game.over){appendLog('Hand stopped at action safety limit');finishHand()}
+}
+function prePower(cards){
+ const ra=RANKS.indexOf(cards[0][0])+2,rb=RANKS.indexOf(cards[1][0])+2;
+ const hi=Math.max(ra,rb),lo=Math.min(ra,rb),gap=hi-lo;
+ if(hi===lo)return 45+hi*4.4;
+ let x=hi*3.4+lo*1.8-6+(cards[0][1]===cards[1][1]?10:0);
+ if(gap===1)x+=7;else if(gap===2)x+=3;else if(gap>=5)x-=7;
+ if(hi===14)x+=6;if(hi===13)x+=2;
+ return x;
+}
+function botDecision(seat){
+ const l=legal(seat),d=PROFILES_DATA[seat.profile]||PROFILES_DATA['Balanced'];
+ if(game.street==='preflop'){
+  if(game.chosen&&!game.heroPreActed&&seat.id!==0){
+   if(seat.position===game.scriptedOpener){return{kind:'raise',to:seat.position==='SB'?6:5}}
+   return{kind:'fold'};
+  }
+  let power=prePower(seat.hole),late=['CO','BTN','SB'].includes(seat.position);
+  const standard=(seat.position==='SB'?6:5);
+  if(game.currentBet===2&&game.raises===0){
+   // Small blind can complete; big blind can check.
+   if(power>=(late?58:70)+d.open&&Math.random()<.96){let to=Math.min(l.max,standard);if(to>game.currentBet)return{kind:'raise',to}}
+   if(seat.profile==='Loose-passive'&&power>34&&Math.random()<.60)return{kind:'call'};
+   if(seat.profile==='Calling station'&&power>47&&Math.random()<.40)return{kind:'call'};
+   if(l.canCheck)return{kind:'check'};
+   return{kind:'fold'};
+  }
+  // There is a raise or a limp. A player can continue selectively.
+  let threshold=game.currentBet>=16?96:game.currentBet>=10?88:66;
+  let needed=l.callNeeded;
+  if(power>threshold+d.raise&&l.canRaise&&Math.random()<d.aggression*.60){
+   let target=game.currentBet<=6?(seat.position==='SB'||seat.position==='BB'?20:16):Math.max(l.min,game.currentBet*2+2);
+   return{kind:'raise',to:Math.min(l.max,Math.max(l.min,target))};
+  }
+  let callThreshold=(game.currentBet>=16?90:game.currentBet>=10?78:56)+d.call;
+  if(power>callThreshold|| (needed<=2&&power>43+d.call) || (seat.profile==='Calling station'&&power>42))return{kind:l.canCheck?'check':'call'};
+  return{kind:l.canCheck?'check':'fold'};
+ }
+ // Postflop: style-driven rule-based training opponents, NOT a GTO solver.
+ const v=bestHand([...seat.hole,...game.board]);
+ let category=v.category;
+ const combined=[...seat.hole,...game.board];
+ const draw=(game.street!=='river')&&hasDraw(combined);
+ const betSize=Math.max(2,Math.round((pot()*.62)/2)*2);
+ const candidate=Math.min(l.max,Math.max(l.min,game.currentBet+Math.max(game.lastFullRaise,betSize)));
+ let strong=category>=2||(category===1&&v.kickers[0]>=11);
+ let medium=category===1 || draw;
+ if(l.canCheck){
+  let valueBet=strong?(category>=3?.85:.54):medium?.16:0;
+  if(Math.random()<valueBet*d.aggression&&l.canRaise)return{kind:'raise',to:candidate};
+  if(Math.random()<d.bluff*.30&&l.canRaise&&game.street==='flop')return{kind:'raise',to:candidate};
+  return{kind:'check'};
+ }
+ const fraction=l.callNeeded/Math.max(1,pot()+l.callNeeded);
+ const chance= strong?.87:medium?clamp(.64-fraction*.6,0,.75):clamp(d.bluff*.35-fraction*.12,0,.14);
+ if(strong&&category>=3&&l.canRaise&&Math.random()<d.aggression*.34)return{kind:'raise',to:candidate};
+ return{kind:Math.random()<chance+(seat.profile==='Calling station'?.25:0)?'call':'fold'};
+}
+function hasDraw(cards){
+ const sc={};cards.forEach(c=>sc[c[1]]=(sc[c[1]]||0)+1);if(Object.values(sc).some(n=>n>=4))return true;
+ let ranks=[...new Set(cards.map(c=>RANKS.indexOf(c[0])+2))];if(ranks.includes(14))ranks.push(1);
+ for(let low=1;low<=10;low++){if([low,low+1,low+2,low+3,low+4].filter(x=>ranks.includes(x)).length>=4)return true}
+ return false;
+}
+function evaluate5(cards){
+ let values=cards.map(c=>RANKS.indexOf(c[0])+2).sort((a,b)=>b-a);
+ let freq={};values.forEach(v=>freq[v]=(freq[v]||0)+1);
+ const groups=Object.keys(freq).map(Number).sort((a,b)=>freq[b]-freq[a]||b-a);
+ const flush=cards.every(c=>c[1]===cards[0][1]);
+ let uniq=[...new Set(values)].sort((a,b)=>b-a);if(uniq.includes(14))uniq.push(1);
+ let straight=0;for(let i=0;i<=uniq.length-5;i++)if(uniq[i]-uniq[i+4]===4){straight=uniq[i];break}
+ let c=0,k=[];
+ if(flush&&straight){c=8;k=[straight]}
+ else if(freq[groups[0]]===4){c=7;k=[groups[0],groups[1]]}
+ else if(freq[groups[0]]===3&&freq[groups[1]]>=2){c=6;k=[groups[0],groups[1]]}
+ else if(flush){c=5;k=values}
+ else if(straight){c=4;k=[straight]}
+ else if(freq[groups[0]]===3){c=3;k=[groups[0],...groups.slice(1).sort((a,b)=>b-a)]}
+ else if(freq[groups[0]]===2&&freq[groups[1]]===2){c=2;k=[Math.max(groups[0],groups[1]),Math.min(groups[0],groups[1]),groups[2]]}
+ else if(freq[groups[0]]===2){c=1;k=[groups[0],...groups.slice(1).sort((a,b)=>b-a)]}
+ else{k=values}
+ let val=c;for(let i=0;i<5;i++)val=val*15+(k[i]||0);
+ return{value:val,category:c,kickers:k};
+}
+function bestHand(cards){
+ if(cards.length<5)return{value:0,category:0,kickers:[]};
+ let best={value:-1,category:0,kickers:[]};
+ for(let a=0;a<cards.length-4;a++)for(let b=a+1;b<cards.length-3;b++)for(let c=b+1;c<cards.length-2;c++)for(let d=c+1;d<cards.length-1;d++)for(let e=d+1;e<cards.length;e++){
+  let r=evaluate5([cards[a],cards[b],cards[c],cards[d],cards[e]]);if(r.value>best.value)best=r;
+ }
+ return best;
+}
+const HAND_NAMES=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+function finishHand(){
+ if(game.over)return;
+ const contenders=alive();
+ if(contenders.length>1){while(game.board.length<5)game.board.push(game.deck.pop());game.revealAll=true}
+ const ranked=new Map(contenders.map(p=>[p.id,bestHand([...p.hole,...game.board])]));
+ const layers=[...new Set(game.seats.map(p=>p.contrib).filter(x=>x>0))].sort((a,b)=>a-b);
+ let prev=0;let winners=[];
+ for(const level of layers){
+  const contributing=game.seats.filter(p=>p.contrib>=level),layer=(level-prev)*contributing.length;prev=level;
+  const eligible=contributing.filter(p=>!p.folded);
+  if(!eligible.length)continue;
+  let best=Math.max(...eligible.map(p=>ranked.get(p.id)?.value||-1));
+  let taking=eligible.filter(p=>(ranked.get(p.id)?.value||-1)===best);
+  // Overage chips go clockwise from button as a deterministic split rule.
+  const share=Math.floor(layer/taking.length);const remainder=layer%taking.length;
+  const oddOrder=orderedFrom((game.button+1)%8);
+  taking.sort((a,b)=>oddOrder.indexOf(a.id)-oddOrder.indexOf(b.id));
+  taking.forEach((p,i)=>{const won=share+(i<remainder?1:0);p.won+=won;p.stack+=won});
+  taking.forEach(p=>{if(!winners.includes(p))winners.push(p)});
+ }
+ game.over=true;game.actor=null;game.pending=[];
+ const wonLabels=winners.map(p=>p.name).join(' & ');
+ const mainWinner=winners[0];
+ const type=contenders.length===1?'uncontested':HAND_NAMES[ranked.get(mainWinner?.id)?.category||0];
+ game.winnerText=`${wonLabels||'No winner'} won ${money(pot())} (${type})`;
+ appendLog('🏆 '+game.winnerText);
+ const net=game.seats[0].stack-400;
+ session.hands++;session.profit+=net;
+ session.history.unshift({hand:session.hands,cards:game.seats[0].hole.join(' '),position:game.seats[0].position,net,covered:game.quizRecord?.covered||false,correct:game.quizRecord?.correct??null,choice:game.quizRecord?.choice||'—',board:game.board.join(' '),winners:wonLabels,final:game.winnerText});
+ session.history=session.history.slice(0,100);
+ saveSession();
+}
+function captureHero(){
+ const rec=getRecFor(game.seats[0]);
+ game.currentRec=rec;
+ return rec;
+}
+function gradeAction(kind,amount){
+ const rec=captureHero();
+ const normalized=(kind==='allin'?'raise':kind==='check'?'call':kind);
+ if(game.revealed){
+  feedback={status:'uncovered',title:'Solution revealed — not scored',text:'This decision was made after viewing the chart. Your accuracy remains unchanged.'};return;
+ }
+ if(rec.status!=='covered'){
+  feedback={status:'uncovered',title:'Practice decision — not scored',text:rec.reason,choice:kind};return;
+ }
+ const p=rec.options[normalized]||0;
+ const isRaise=normalized==='raise';
+ const sizeMatch=!isRaise||Math.abs(amount/2-rec.raiseBB)<.001;
+ const correct=p>0&&sizeMatch;
+ const acceptable=Object.entries(rec.options).filter(([k,v])=>v>0).map(([k,v])=>`${k.toUpperCase()} ${Math.round(v*100)}%${k==='raise'?' · '+rec.raiseBB+' BB':''}`);
+ feedback={status:correct?'correct':'incorrect',title:correct?'Correct V4B action':'Review this decision',text:correct?`${normalized.toUpperCase()} appears in your V4B chart at ${Math.round(p*100)}% frequency.${p<1?' This is a mixed strategy.':''}`:(isRaise&&!sizeMatch&&p>0?`The raise action is in your chart, but it specifies ${rec.raiseBB} BB, not ${amount/2} BB.`:`Your V4B range does not use ${normalized.toUpperCase()} in this exact spot.`),accepted:acceptable,hand:rec.cls,context:rec.context,choice:normalized,size:amount/2};
+ session.questions++;
+ if(correct)session.correct++;
+ const pos=game.seats[0].position;if(!session.byPos[pos])session.byPos[pos]={total:0,correct:0};session.byPos[pos].total++;if(correct)session.byPos[pos].correct++;
+ game.quizRecord={covered:true,correct,choice:normalized,hand:rec.cls,position:pos};
+ saveSession();
+}
+function heroAction(kind,raiseBB=null){
+ if(!game||game.over||getActor()!==0)return;
+ const seat=game.seats[0],l=legal(seat);
+ const to=kind==='allin'?l.max:Math.round(Number(raiseBB)*2);
+ if(kind==='raise'){
+  if(!Number.isFinite(to)){showMessage('Enter a valid raise amount.');return}
+  if(to>l.max||to<=game.currentBet||(to<l.min&&to!==l.max)){
+   showMessage(`Raise must be ${bb(l.min)}–${bb(l.max)} total, unless going all-in below the minimum.`);return;
+  }
+ }
+ if(kind==='allin'&&to<=game.currentBet){kind='call'}
+ if(kind==='call'&&l.canCheck)kind='check';
+ // Grade only first hero preflop decision in the hand.
+ if(game.street==='preflop'&&!game.heroPreActed)gradeAction(kind,to);
+ else if(!feedback||feedback.status==='uncovered')feedback={status:'uncovered',title:'Unscored gameplay',text:'Play the hand through. Exact V4B grading only covers your first preflop decision.'};
+ try{perform(seat,kind,to);pump();render()}catch(e){showMessage(e.message)}
+}
+function showMessage(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3200)}
+function suitName(c){return{h:'♥',d:'♦',c:'♣',s:'♠'}[c[1]]||'?'}
+function cardHTML(card,extra=''){
+ if(!card)return'<span class="playing-card empty-card">?</span>';
+ if(card==='back')return'<span class="playing-card card-back">♠</span>';
+ const red=/[hd]/.test(card[1]);return `<span class="playing-card ${red?'red-card':'black-card'} ${extra}" aria-label="${card.toUpperCase()}"><span class="corner">${card[0]}</span><span class="pip">${suitName(card)}</span></span>`;
+}
+function renderTable(){
+ const ids=[0,1,2,3,4,5,6,7];
+ $('seats').innerHTML=ids.map(i=>{
+  const p=game.seats[i];const showCards=i===0||(game.over&&game.revealAll&&!p.folded);
+  const cards=p.folded?'<span class="folded-card">Folded</span>':p.hole.map(c=>cardHTML(showCards?c:'back')).join('');
+  const state=p.folded?'is-folded':game.actor===i?'is-acting':'';
+  const caption=p.won>0?`+${money(p.won)}`:p.lastAction||p.profile;
+  return `<div class="seat seat-${i} ${state}" data-id="${i}">
+    <div class="seat-top"><div class="avatar" style="--avatar:${COLORS[i]}">${p.name.slice(0,1)}</div><div class="seat-identity"><span class="seat-name">${p.name}</span><span class="seat-meta">${p.position}${p.id===game.button?' <b class="dealer">D</b>':''}</span></div></div>
+    <div class="mini-cards">${cards}</div><div class="seat-bottom"><strong>${money(p.stack)}</strong><small>${caption}</small></div>${p.street?`<div class="bet-chip">● ${bb(p.street)}</div>`:''}</div>`;
+ }).join('');
+ $('board').innerHTML=Array.from({length:5},(_,i)=>cardHTML(game.board[i]||null)).join('');
+ $('potValue').textContent=money(pot());
+ $('streetName').textContent=game.over?'Showdown / result':game.street.charAt(0).toUpperCase()+game.street.slice(1);
+ $('handNumber').textContent='HAND #'+game.handNo;
+ $('stageBanner').textContent=game.over?game.winnerText:game.actor===0?'Your decision · '+game.seats[0].position:'Computer players are acting';
+ $('stageBanner').className='stage-banner '+(game.over?'ended':'');
+}
+function renderActions(){
+ const area=$('actionArea'),s=game.seats[0],l=legal(s);
+ $('heroCards').innerHTML=s.hole.map(c=>cardHTML(c,'hero-card')).join('');
+ $('heroClass').textContent=classOf(s.hole)+' · '+s.position;
+ if(game.over){area.innerHTML=`<div class="result-strip"><span>${game.winnerText}</span><strong class="${s.stack>=400?'positive':'negative'}">${s.stack>=400?'+':''}${moneySigned(s.stack-400)}</strong></div><button id="newHandBtn" class="btn btn-primary wide">Deal next hand <span>→</span></button>`;$('newHandBtn').onclick=()=>newHand();return}
+ if(game.actor!==0){area.innerHTML='<div class="waiting-text">Computer opponents are playing…</div>';return}
+ const rec=captureHero();
+ const defaultBB=rec.status==='covered'&&rec.raiseBB?rec.raiseBB:clamp(Math.round(Math.max(l.min,game.currentBet+Math.max(game.lastFullRaise,pot()/2))/2),l.min/2,l.max/2);
+ const shown=clamp(defaultBB,l.min/2,l.max/2);
+ const callLabel=l.canCheck?'Check':`Call ${money(l.call)}`;
+ area.innerHTML=`<div class="decision-context"><span>To call <strong>${money(l.call)}</strong></span><span>Pot odds <strong>${l.call?Math.round(l.call/(pot()+l.call)*100):0}%</strong></span><span>Stack <strong>${bb(s.stack)}</strong></span></div>
+ <div class="action-buttons"><button id="foldBtn" class="btn btn-fold">Fold</button><button id="callBtn" class="btn btn-neutral">${callLabel}</button></div>
+ <div class="raise-wrap"><label for="raiseInput">Raise to (BB total this street)</label><div class="raise-row"><input id="raiseInput" type="number" min="${l.min/2}" max="${l.max/2}" step="0.5" value="${shown.toFixed(1)}" ${l.canRaise?'':'disabled'} /><button id="raiseBtn" class="btn btn-primary" ${l.canRaise?'':'disabled'}>Raise</button><button id="allinBtn" class="btn btn-outline" ${s.stack>0?'':'disabled'}>All-in</button></div><div class="raise-helper">Min ${bb(l.min)} · Max ${bb(l.max)}${rec.status==='covered'?' · V4B standard sizing can be used':''}</div></div>`;
+ $('foldBtn').onclick=()=>heroAction('fold');$('callBtn').onclick=()=>heroAction('call');
+ $('raiseBtn').onclick=()=>heroAction('raise',$('raiseInput').value);$('allinBtn').onclick=()=>heroAction('allin');
+}
+function moneySigned(n){return(n<0?'−':'')+'$'+Math.abs(n/100).toFixed(2)}
+function optionMarkup(rec){
+ if(rec.status!=='covered')return `<div class="coverage-line"><span class="dot-grey"></span>Outside exact V4B coverage</div><p class="muted">${rec.reason}</p>`;
+ const opts=Object.entries(rec.options).filter(([_,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+ return `<div class="coverage-line"><span class="dot-green"></span>Exact V4B chart · 200 BB</div><div class="rec-context">${rec.context} · ${rec.cls}</div><div class="range-options">${opts.map(([a,p])=>`<div class="range-option"><span>${a.toUpperCase()}${a==='raise'?' to '+rec.raiseBB+' BB':''}</span><strong>${Math.round(p*100)}%</strong><div class="range-bar"><span style="width:${Math.round(p*100)}%"></span></div></div>`).join('')}</div><p class="muted">Mixed frequencies represent acceptable actions, not a single mandatory choice.</p>`;
+}
+function renderCoach(){
+ const rec=game.currentRec||getRecFor(game.seats[0]);
+ const showPre=mode==='coach'||game.over||game.heroPreActed;
+ let output='';
+ if(feedback){
+  output+=`<div class="feedback ${feedback.status}"><div class="feed-title">${feedback.status==='correct'?'✓':feedback.status==='incorrect'?'!':'i'} ${feedback.title}</div><p>${feedback.text}</p>${feedback.accepted?`<div class="recommended">Expected: ${feedback.accepted.join(' • ')}</div>`:''}</div>`;
+ }
+ if(!game.over&&game.actor===0&&game.street==='preflop'&&!game.heroPreActed){
+  if(mode==='test'){
+    output+=`<div class="notice"><div class="eyebrow">TEST MODE</div><h3>Make your decision first</h3><p>The chart stays hidden until you act. Every V4B-covered choice is graded using its exact frequency and sizing.</p>${rec.status!=='covered'?'<div class="subtle-alert">This scenario is outside the exact V4B appendix; it will not affect your score.</div>':''}<button id="revealBtn" class="btn btn-outline btn-sm">Reveal chart (ungraded)</button></div>`;
+  }else output+='<div class="eyebrow">COACH MODE · ANSWER VISIBLE</div>'+optionMarkup(rec);
+ }else{
+  output+='<div class="eyebrow">STRATEGY REFERENCE</div>'+(rec.status==='covered'?optionMarkup(rec):`<p class="muted">${game.street==='preflop'?rec.reason:'The source appendix supplies exact preflop entries only. Postflop actions are for practice and are not graded against V4B.'}</p>`);
+ }
+ $('coachContent').innerHTML=output;
+ const reveal=$('revealBtn');if(reveal)reveal.onclick=()=>{game.revealed=true;session.reveals++;saveSession();$('coachContent').innerHTML='<div class="eyebrow">REVEALED (UNSCORED)</div>'+optionMarkup(rec);game.revealed=true;};
+}
+function renderHistory(){
+ $('historyContent').innerHTML=`<div class="eyebrow">YOUR LAST HANDS</div>${session.history.length?`<div class="history-list">${session.history.slice(0,20).map(h=>`<div class="history-entry"><div><strong>#${h.hand} · ${h.cards.toUpperCase()}</strong><small>${h.position} · ${h.covered?(h.correct?'✓ Chart match':'✕ Chart mismatch'):'Unscored'}</small></div><strong class="${h.net>=0?'positive':'negative'}">${h.net>=0?'+':''}${moneySigned(h.net)}</strong></div>`).join('')}</div>`:'<p class="muted">Complete your first hand to start the log.</p>'}`;
+}
+function renderRanges(){
+ const p=game.seats[0]; const rec=game.currentRec||getRecFor(p);
+ let rows=Object.entries(CASH_V4B_CHART).filter(([k])=>k.startsWith('rfi:')).map(([k,r])=>`<tr><td>${k.split(':')[1]}</td><td>${r.raiseBB} BB</td><td>${Object.keys(r.hands).length}/169</td></tr>`).join('');
+ $('rangesContent').innerHTML=`<div class="eyebrow">SOURCE · CASH V4B</div><p class="muted">Exact preflop appendix for 8-handed cash, 200 BB, no ante or straddle. This chart is not an established guarantee of profitability.</p><table class="range-table"><thead><tr><th>First in</th><th>Raise</th><th>Combos*</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">*169 starting-hand classes, not 1,326 physical card combinations. Facing-open charts also included (${Object.keys(CASH_V4B_CHART).length-7} scenarios).</p><div class="rule-divider"></div><h3>Current hand</h3>${mode==='coach'||game.heroPreActed||game.over?optionMarkup(rec):'<p class="muted">Answer hidden in Test mode until you make your decision.</p>'}`;
+}
+function renderStats(){
+ $('statHands').textContent=session.hands;
+ $('statAccuracy').textContent=session.questions?Math.round(100*session.correct/session.questions)+'%':'—';
+ $('statQuestions').textContent=session.questions;
+ $('statProfit').textContent=(session.profit>=0?'+':'')+moneySigned(session.profit);
+ $('statProfit').className=session.profit>=0?'positive':'negative';
+ const total=session.questions||1;
+ $('accuracyFill').style.width=(session.correct/total*100)+'%';
+ const sorted=Object.entries(session.byPos).sort((a,b)=>POSITIONS.indexOf(a[0])-POSITIONS.indexOf(b[0]));
+ $('positionStats').innerHTML=sorted.length?sorted.map(([k,v])=>`<div class="pos-row"><span>${k}</span><div class="thin-bar"><i style="width:${v.total?v.correct/v.total*100:0}%"></i></div><strong>${v.correct}/${v.total}</strong></div>`).join(''):'<p class="muted small">Scores by position will appear after your first graded decisions.</p>';
+}
+function renderLog(){
+ $('handLog').innerHTML=logLines.slice(-12).reverse().map((l,i)=>`<div class="log-item ${i===0?'latest':''}">${l}</div>`).join('');
+}
+function render(){if(!game)return;renderTable();renderActions();renderStats();renderCoach();renderHistory();renderRanges();renderLog();
+ document.querySelectorAll('.tab').forEach(btn=>btn.classList.toggle('selected',btn.dataset.tab===selectedTab));
+ ['coach','history','ranges'].forEach(s=>$(s+'Pane').hidden=s!==selectedTab);
+ $('playMode').value=mode;$('opponents').value=opponentMix;$('handSetup').value=handSetup;$('setupTag').textContent=handSetup==='chart'?'CHART QUIZ':'NATURAL TABLE';
+}
+function setTab(name){selectedTab=name;render()}
+function setMode(v){mode=v;render()}
+function setOpponents(v){opponentMix=v;showMessage('Opponent mix will change when you deal the next hand.');render()}
+function setHandSetup(v){handSetup=v;newHand();showMessage(handSetup==='chart'?'V4B quiz spots enabled.':'Natural table mode enabled.')}
+function resetSession(){if(!confirm('Reset practice scores, history and start at hand #1?'))return;newSession();newHand();showMessage('Practice session reset.')}
+function showHelp(){let modal=$('helpDialog');if(typeof modal.showModal==='function')modal.showModal();else modal.style.display='block'}
+function initialize(){
+ session=loadSession();
+ $('resetBtn').onclick=resetSession;
+ $('newDealTop').onclick=()=>{if(game&&!game.over){if(!confirm('End this unfinished hand without saving its results?'))return;}newHand()};
+ $('helpBtn').onclick=showHelp;
+ $('helpClose').onclick=()=>$('helpDialog').close();
+ $('playMode').onchange=e=>setMode(e.target.value);
+ $('handSetup').onchange=e=>setHandSetup(e.target.value);
+ $('opponents').onchange=e=>setOpponents(e.target.value);
+ document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>setTab(btn.dataset.tab));
+ document.addEventListener('keydown',e=>{
+  if(!game||game.over||game.actor!==0||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='f')heroAction('fold');else if(e.key==='c')heroAction('call');
+ });
+ newHand();
+}
+document.addEventListener('DOMContentLoaded',initialize);
+window.__riverlab={state:()=>game,session:()=>session,newHand,heroAction,bestHand,prePower,getRecFor,perform,legal,botDecision,handClass:classOf,eval5:evaluate5};
+
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand"><div class="brand-mark">♠</div><div><strong>riverlab<span class="brand-dot">.</span></strong><small>POKER PRACTICE STUDIO</small></div></div>
+  <div class="header-center"><span class="live-dot"></span> CASH V4B <span class="header-sep">/</span> 8-MAX <span class="header-sep">/</span> 200 BB</div>
+  <div class="header-actions"><button class="text-button" id="helpBtn">How it works <span>↗</span></button><button id="newDealTop" class="top-new">↻ <span>New hand</span></button></div>
+</header>
+<main class="main-layout">
+  <aside class="left-panel">
+    <section class="sidebar-title"><div class="eyebrow">YOUR TRAINING ROOM</div><h1>Read the table.<br><em>Make the call.</em></h1><p>Play actual hands against seven computer opponents and test every chart-covered preflop decision.</p></section>
+    <section class="panel-card settings-card">
+      <div class="section-caption"><span>01</span> PRACTICE SETUP</div>
+      <label for="handSetup">Hand setup</label>
+      <select id="handSetup"><option value="chart">V4B quiz spots · every hand</option><option value="full">Natural table · all situations</option></select>
+      <label for="playMode">Training mode</label>
+      <select id="playMode"><option value="test">Test mode · no hints</option><option value="coach">Coach mode · show ranges</option></select>
+      <label for="opponents">Opponent table</label>
+      <select id="opponents"><option value="mixed">Mixed styles</option><option value="recreational">Loose / recreational</option><option value="regulars">Tighter regulars</option></select>
+      <div class="setting-note"><span class="setting-pip"></span> Cash game · $0.01 / $0.02 blinds<br><span class="setting-pip"></span> 200 BB starting stacks every hand</div>
+    </section>
+    <section class="panel-card progress-card">
+      <div class="section-caption"><span>02</span> SESSION SCORECARD</div>
+      <div class="stat-grid"><div><label>Chart accuracy</label><strong id="statAccuracy">—</strong></div><div><label>Hands played</label><strong id="statHands">0</strong></div><div><label>Scored spots</label><strong id="statQuestions">0</strong></div><div><label>Simulated P/L</label><strong id="statProfit">$0.00</strong></div></div>
+      <div class="bar-label"><span>V4B action + sizing matches</span><span>Overall</span></div><div class="accuracy-track"><i id="accuracyFill"></i></div>
+      <div class="stat-subheading">BY POSITION</div><div id="positionStats"></div>
+    </section>
+    <div class="left-bottom"><button id="resetBtn" class="text-button subtle">↻ Reset session stats</button><p>Strategy source: your Cash V4B appendix. Results are hypothetical, not a profitability claim.</p></div>
+  </aside>
+  <section class="center-panel">
+    <div class="table-head"><div><span class="eyebrow">THE PRACTICE TABLE</span><h2>Make every decision count.</h2></div><div class="table-tags"><span id="setupTag">CHART QUIZ</span><span>8 PLAYERS</span><span>NO ANTE</span><span id="handNumber">HAND #1</span></div></div>
+    <div class="felt-frame"><div class="table-glow"></div><div class="felt-table">
+      <div class="felt-inset"></div><div class="felt-wordmark">RIVERLAB <span>♠</span></div>
+      <div class="board-center"><div class="pot-label">TOTAL POT</div><div class="pot-value" id="potValue">$0.03</div><div class="board-cards" id="board"></div><div class="street-label" id="streetName">Preflop</div></div>
+    </div><div class="seats-layer" id="seats"></div></div>
+    <div class="stage-banner" id="stageBanner">Your decision</div>
+    <section class="decision-panel"><div class="decision-head"><div><div class="eyebrow">YOUR HAND</div><div class="hero-identity"><div class="hero-cards" id="heroCards"></div><strong id="heroClass">—</strong></div></div><div class="decision-head-right"><span class="offline-pill"><i></i>LOCAL TRAINING</span><small>Hotkeys F = fold · C = check/call</small></div></div><div id="actionArea"></div></section>
+    <section class="action-log-card"><div class="section-caption"><span>↗</span> CURRENT HAND ACTIVITY</div><div class="action-log" id="handLog" aria-live="polite"></div></section>
+  </section>
+  <aside class="right-panel">
+    <div class="right-heading"><div class="eyebrow">YOUR DECISION DESK</div><h2>Think in ranges.</h2><p>Exact V4B guidance appears here after you act in Test mode.</p></div>
+    <div class="tabs" role="tablist" aria-label="Practice information"><button class="tab selected" data-tab="coach" role="tab">Coach</button><button class="tab" data-tab="history" role="tab">History</button><button class="tab" data-tab="ranges" role="tab">Ranges</button></div>
+    <section id="coachPane" class="tab-pane"><div id="coachContent"></div></section>
+    <section id="historyPane" class="tab-pane" hidden><div id="historyContent"></div></section>
+    <section id="rangesPane" class="tab-pane" hidden><div id="rangesContent"></div></section>
+    <div class="instruction-card"><div class="spark">✧</div><div><strong>What gets graded?</strong><p>Your first preflop choice when the action matches an exact Cash V4B spot. Mixed actions count as correct when you choose an allowed action at its prescribed size.</p></div></div>
+    <div class="right-footer">Seven bots play complete poker hands, including postflop rounds, showdowns and side pots. Bot behavior is heuristic; this is a training simulator, not a certified GTO solver.</div>
+  </aside>
+</main>
+<div class="toast" id="toast" role="alert"></div>
+<dialog id="helpDialog" class="help-modal"><div class="help-inner"><div class="help-top"><h2>How to practice</h2><button id="helpClose" class="icon-button" aria-label="Close help">×</button></div><p><strong>1.</strong> Choose V4B quiz spots to be dealt a chart-covered situation each hand, or Natural table for unrestricted scenarios. Choose Test mode to hide your V4B range until after you decide, or Coach mode to see it immediately.</p><p><strong>2.</strong> Play against seven bots. Each hand starts 200 BB deep, and the dealer button rotates in Natural table mode and changes position across quiz spots. Use Fold, Check/Call, Raise, or All-in.</p><p><strong>3.</strong> The strategy examiner matches your first preflop action against all 35 supplied Cash V4B contexts. Correct mixed-frequency actions are accepted. Off-chart situations remain unscored.</p><p><strong>4.</strong> Play all the way to a winner; then click Deal next hand. The session score and simulated P/L stay in your browser's local storage.</p><p class="help-caveat">This is an offline simulator for practice. It does not connect to any poker site, import live hands, or suggest moves during real-money games. Unusual short all-in raise reopening is simplified. This is not a verified profitability model.</p><button onclick="document.getElementById('helpDialog').close()" class="btn btn-primary wide">Return to table</button></div></dialog>
+</body>
+</html>
